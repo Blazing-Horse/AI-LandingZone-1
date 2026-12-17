@@ -12,10 +12,6 @@ env:
   ARM_CLIENT_ID: ${{secrets.AZURE_CLIENT_ID}}
   ARM_USE_OIDC: true
 
-defaults:
-  run:
-    working-directory: infra
-
 jobs:
   terraform:
     runs-on: ubuntu-latest
