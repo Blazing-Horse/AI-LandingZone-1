@@ -1,0 +1,31 @@
+# Terraform working folder (providers, modules, backend cache)
+.terraform/
+
+# State files: state lives in the Azure Storage backend, never in git
+*.tfstate
+*.tfstate.*
+
+# Plan output files
+*.tfplan
+tfplan
+
+# Variable files can hold secrets
+*.tfvars
+*.tfvars.json
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI config and crash logs
+.terraformrc
+terraform.rc
+crash.log
+crash.*.log
+
+# OS / editor clutter
+.DS_Store
+.vscode/
+.idea/

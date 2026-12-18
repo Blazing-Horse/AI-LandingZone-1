@@ -1,0 +1,36 @@
+name: Destroy the infrastructure
+
+on:
+    workflow_dispatch:
+        inputs:
+            confirm:
+                description: 'Type "destroy" to confirm'
+                required: true
+                type: string
+
+permissions:
+    id-token: write
+    contents: read
+
+env:
+    ARM_SUBSCRIPTION_ID: ${{secrets.AZURE_SUBSCRIPTION_ID}}
+    ARM_TENANT_ID: ${{secrets.AZURE_TENANT_ID}}
+    ARM_CLIENT_ID: ${{secrets.AZURE_CLIENT_ID}}
+    ARM_USE_OIDC: true
+
+jobs:
+    terraform:
+        if: ${{ inputs.confirm == 'destroy' }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Terraform
+              uses: hashicorp/setup-terraform@v3
+
+            - name: Terraform Init
+              run: terraform init
+
+            - name: Terraform Destroy
+              run: terraform destroy -auto-approve
