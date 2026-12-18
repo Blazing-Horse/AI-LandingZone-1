@@ -24,5 +24,11 @@ jobs:
             - name: Setup
               uses: hashicorp/setup-terraform@v3
 
+            - name: Terraform initiate
+              run: terraform init
+
+            - name: Terraform format
+              run: terraform fmt
+
             - name: Terraform apply
               run: terraform apply -auto-approve
