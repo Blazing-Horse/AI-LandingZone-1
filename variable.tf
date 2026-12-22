@@ -17,7 +17,7 @@ variable "tags" {
 
 variable "resource_group_name" {
   type    = string
-  default = "rg-rig-ai"
+  default = "rg-ai-landing"
 }
 
 
