@@ -37,7 +37,7 @@ resource "azurerm_network_interface" "this" {
     name                          = "ipConfig-nic-vm1"
     public_ip_address_id          = azurerm_public_ip.this.id
     private_ip_address_allocation = "Static"
-    private_ip_address            = "10.20.4.0"
+    private_ip_address            = "10.20.0.4"
     subnet_id                     = azurerm_subnet.this.id
   }
 }
@@ -76,6 +76,7 @@ resource "azurerm_network_security_group" "this" {
     direction                  = "Inbound"
     access                     = "Allow"
     protocol                   = "Tcp"
+    source_address_prefix      = "*"
     source_port_range          = "*"
     destination_port_ranges    = ["80", "443"]
     destination_address_prefix = "*"
@@ -87,6 +88,7 @@ resource "azurerm_network_security_group" "this" {
     direction                  = "Inbound"
     access                     = "Allow"
     protocol                   = "Tcp"
+    source_address_prefix      = "31.94.68.102"
     source_port_range          = "*"
     destination_port_ranges    = ["22", "2083", "2087"]
     destination_address_prefix = "*"
