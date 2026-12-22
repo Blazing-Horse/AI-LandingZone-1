@@ -49,7 +49,7 @@ resource "azurerm_linux_virtual_machine" "this" {
   network_interface_ids           = [azurerm_network_interface.this.id]
   admin_username                  = "azureuser"
   admin_password                  = "1234:Nwkjgekj"
-  size                            = "Standard_B4ls_v2"
+  size                            = "Standard_D2als_v6"
   disable_password_authentication = false
 
   os_disk {
