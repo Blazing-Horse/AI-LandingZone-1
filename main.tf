@@ -102,5 +102,5 @@ resource "azurerm_subnet_network_security_group_association" "this" {
 
 import {
   to = azurerm_resource_group.this
-  id = "/subscriptions/6ab90104-8178-47c9-b57f-14d49fb282b9/resourceGroups/rg-rig-ai"
+  id = "/subscriptions/6ab90104-8178-47c9-b57f-14d49fb282b9/resourceGroups/rg-ai-landing"
 }
