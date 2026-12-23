@@ -97,7 +97,9 @@ resource "azurerm_subnet_network_security_group_association" "this" {
   network_security_group_id = azurerm_network_security_group.this.id
 }
 
-import {
-  to = data.azurerm_resource_group.this
-  id = "/subscriptions/6ab90104-8178-47c9-b57f-14d49fb282b9/resourceGroups/rg-ai-landing"
+removed {
+  from = azurerm_resource_group.this
+  lifecycle {
+    destroy = false
+  }
 }
