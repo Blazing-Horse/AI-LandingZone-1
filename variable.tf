@@ -1,6 +1,6 @@
 variable "location" {
   type    = string
-  default = "denmarkeast"
+  default = "koreasouth"
 }
 
 variable "backend_rg" {
