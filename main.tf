@@ -1,30 +1,27 @@
-resource "azurerm_resource_group" "this" {
-  name     = var.resource_group_name
-  location = var.location
-  tags     = { "environment" = "dev" }
-
+data "azurerm_resource_group" "this" {
+  name = var.resource_group_name
 }
 
 resource "azurerm_virtual_network" "this" {
   name                = "vnet-${var.resource_group_name}"
-  location            = azurerm_resource_group.this.location
-  resource_group_name = azurerm_resource_group.this.name
+  location            = var.location
+  resource_group_name = data.azurerm_resource_group.this.name
   address_space       = ["10.20.0.0/16"]
 }
 
 resource "azurerm_subnet" "this" {
   name                            = "snet-1"
   virtual_network_name            = azurerm_virtual_network.this.name
-  resource_group_name             = azurerm_resource_group.this.name
+  resource_group_name             = data.azurerm_resource_group.this.name
   address_prefixes                = ["10.20.0.0/24"]
   default_outbound_access_enabled = false
 
 }
 
 resource "azurerm_public_ip" "this" {
-  name                = "pip-${azurerm_resource_group.this.name}"
+  name                = "pip-${data.azurerm_resource_group.this.name}"
   location            = var.location
-  resource_group_name = azurerm_resource_group.this.name
+  resource_group_name = data.azurerm_resource_group.this.name
   sku                 = "Standard"
   allocation_method   = "Static"
 }
@@ -32,7 +29,7 @@ resource "azurerm_public_ip" "this" {
 resource "azurerm_network_interface" "this" {
   name                = "nic-vm1"
   location            = var.location
-  resource_group_name = azurerm_resource_group.this.name
+  resource_group_name = data.azurerm_resource_group.this.name
   ip_configuration {
     name                          = "ipConfig-nic-vm1"
     public_ip_address_id          = azurerm_public_ip.this.id
@@ -45,7 +42,7 @@ resource "azurerm_network_interface" "this" {
 resource "azurerm_linux_virtual_machine" "this" {
   name                            = "vm-1"
   location                        = var.location
-  resource_group_name             = azurerm_resource_group.this.name
+  resource_group_name             = data.azurerm_resource_group.this.name
   network_interface_ids           = [azurerm_network_interface.this.id]
   admin_username                  = "azureuser"
   admin_password                  = "1234:Nwkjgekj"
@@ -66,7 +63,7 @@ resource "azurerm_linux_virtual_machine" "this" {
 }
 
 resource "azurerm_network_security_group" "this" {
-  name                = "nsg-vnet-${azurerm_resource_group.this.name}"
+  name                = "nsg-vnet-${data.azurerm_resource_group.this.name}"
   location            = var.location
   resource_group_name = var.resource_group_name
 
@@ -101,6 +98,6 @@ resource "azurerm_subnet_network_security_group_association" "this" {
 }
 
 import {
-  to = azurerm_resource_group.this
+  to = data.azurerm_resource_group.this
   id = "/subscriptions/6ab90104-8178-47c9-b57f-14d49fb282b9/resourceGroups/rg-rig-ai"
 }
