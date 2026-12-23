@@ -97,6 +97,53 @@ resource "azurerm_subnet_network_security_group_association" "this" {
   network_security_group_id = azurerm_network_security_group.this.id
 }
 
+resource "azurerm_recovery_services_vault" "this" {
+  name                = "rsv-${data.azurerm_resource_group.this.name}"
+  location            = var.location
+  resource_group_name = data.azurerm_resource_group.this.name
+  sku                 = "Standard"
+  storage_mode_type   = "LocallyRedundant"
+  soft_delete_enabled = false
+}
+
+resource "azurerm_backup_policy_vm" "this" {
+  name                = "daily-30"
+  recovery_vault_name = azurerm_recovery_services_vault.this.name
+  resource_group_name = data.azurerm_resource_group.this.name
+
+  backup {
+    frequency = "Daily"
+    time      = "23:00"
+  }
+
+  retention_daily {
+    count = 30
+  }
+
+}
+
+resource "azurerm_backup_protected_vm" "this" {
+  resource_group_name = data.azurerm_resource_group.this.name
+  recovery_vault_name = azurerm_recovery_services_vault.this.name
+  source_vm_id        = azurerm_linux_virtual_machine.this.id
+  backup_policy_id    = azurerm_backup_policy_vm.this.id
+}
+
+resource "azurerm_managed_disk" "this" {
+  name                 = "disk-data-${azurerm_linux_virtual_machine.this.name}"
+  location             = var.location
+  resource_group_name  = data.azurerm_resource_group.this.name
+  storage_account_type = "Standard_LRS"
+  disk_size_gb         = var.data_disk_size_gb
+  create_option        = "Empty"
+}
+
+resource "azurerm_virtual_machine_data_disk_attachment" "this" {
+  managed_disk_id    = azurerm_managed_disk.this.id
+  virtual_machine_id = azurerm_linux_virtual_machine.this.id
+  lun                = 0
+  caching            = "ReadOnly"
+}
 removed {
   from = azurerm_resource_group.this
   lifecycle {

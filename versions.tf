@@ -17,6 +17,8 @@ terraform {
 
 provider "azurerm" {
   features {
-
+    recovery_service {
+      purge_protected_items_from_vault_on_destroy = true
+    }
   }
 }
