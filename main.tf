@@ -103,7 +103,6 @@ resource "azurerm_recovery_services_vault" "this" {
   resource_group_name = data.azurerm_resource_group.this.name
   sku                 = "Standard"
   storage_mode_type   = "LocallyRedundant"
-  soft_delete_enabled = false
 }
 
 resource "azurerm_backup_policy_vm" "this" {
