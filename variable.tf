@@ -20,4 +20,10 @@ variable "resource_group_name" {
   default = "rg-ai-landing"
 }
 
+variable "data_disk_size_gb" {
+  type    = number
+  default = 64
+
+}
+
 
